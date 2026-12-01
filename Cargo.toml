@@ -1,0 +1,26 @@
+[package]
+name = "aoc"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+itertools = "0.15.0"
+rustc-hash = "2.1.3"
+
+# `use aoc::prelude::*;` pulls in a lot on purpose; don't nag about the unused parts.
+[lints.rust]
+unused_imports = "allow"
+
+# Day-to-day profile: fast to compile, quick enough to run real inputs,
+# and still panics on integer overflow.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+# `just release` / `just all`: full speed, but a silently wrapped integer is a
+# wrong answer, so keep the overflow checks.
+[profile.release]
+overflow-checks = true

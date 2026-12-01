@@ -1,13 +1,25 @@
 use aoc::prelude::*;
 
-fn part1(input: &str) -> usize {
-    let _ = input;
-    0
+fn part1(input: &str) -> i64 {
+    ints::<i64>(input)
+        .iter()
+        .counts()
+        .into_iter()
+        .sorted_by_key(|&(n, count)| (Reverse(count), n))
+        .take(3)
+        .map(|(n, _)| *n)
+        .product()
 }
 
-fn part2(input: &str) -> usize {
-    let _ = input;
-    0
+fn part2(input: &str) -> i64 {
+    ints::<i64>(input)
+        .iter()
+        .counts()
+        .into_iter()
+        .sorted_by_key(|&(n, count)| (count, n))
+        .take(3)
+        .map(|(n, _)| *n)
+        .product()
 }
 
 aoc::main!(part1, part2);
@@ -20,11 +32,11 @@ mod tests {
 
     #[test]
     fn part1_example() {
-        assert_eq!(part1(EXAMPLE), 0);
+        assert_eq!(part1(EXAMPLE), 186276);
     }
 
     #[test]
     fn part2_example() {
-        assert_eq!(part2(EXAMPLE), 0);
+        assert_eq!(part2(EXAMPLE), 193050);
     }
 }

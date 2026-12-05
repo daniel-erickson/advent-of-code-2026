@@ -7,7 +7,7 @@ export type Answer = number | bigint | string;
 export type Solver = (input: string) => Answer;
 
 const USAGE = `\
-Usage: bun src/bin/dayNN/main.ts [OPTIONS] [FILE]
+Usage: bun src/dayNN/main.ts [OPTIONS] [FILE]
 
   FILE            Input file to use instead of the day's input.txt ('-' for stdin)
   -e, --example   Use the day's example.txt

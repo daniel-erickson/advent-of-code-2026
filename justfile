@@ -10,11 +10,11 @@ lang := env("AOC_LANG", "rust")
 # The puzzle day right now in AoC's timezone, used when a recipe isn't given a day.
 today := `TZ=America/New_York date +%-d`
 
-# Shell preamble: turns $day (1, 01, 7...) into $n=7, $bin=day07, $dir=src/bin/day07,
+# Shell preamble: turns $day (1, 01, 7...) into $n=7, $bin=day07, $dir=src/day07,
 # and $lang into "rust" or "ts" with $main naming that language's solution file.
 ident := '''
     set -euo pipefail
-    n=$((10#$day)); bin=$(printf "day%02d" "$n"); dir="src/bin/$bin"
+    n=$((10#$day)); bin=$(printf "day%02d" "$n"); dir="src/$bin"
     case "$lang" in
         rust|rs) lang=rust; main="$dir/main.rs" ;;
         ts|typescript) lang=ts; main="$dir/main.ts" ;;
@@ -116,7 +116,7 @@ all:
     day=1
     {{ident}}
     [ "$lang" = ts ] || cargo build -q --release --bins
-    for input in src/bin/day*/input.txt; do
+    for input in src/day*/input.txt; do
         [ -s "$input" ] || continue
         dir=$(dirname "$input")
         if [ "$lang" = ts ]; then bun "$dir/main.ts"; else cargo run -q --release --bin "$(basename "$dir")"; fi
@@ -148,3 +148,7 @@ new day:
         cp "$file" "$target"
         echo "Created $target"
     done
+    if ! grep -q "^name = \"$bin\"$" Cargo.toml; then
+        printf '\n[[bin]]\nname = "%s"\npath = "%s/main.rs"\n' "$bin" "$dir" >> Cargo.toml
+        echo "Added $bin to Cargo.toml"
+    fi

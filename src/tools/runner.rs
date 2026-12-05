@@ -63,7 +63,7 @@ fn read(path: &Path, hint: &str) -> Result<String, String> {
 
 /// Returns the input text and a short label for where it came from.
 fn load(source: &Source, bin: &str) -> Result<(String, String), String> {
-    let day_dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("src/bin").join(bin);
+    let day_dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("src").join(bin);
     let day = bin.trim_start_matches("day").trim_start_matches('0');
     match source {
         Source::Input => {

@@ -23,7 +23,7 @@ Every recipe takes a day number and defaults to today's puzzle, so during Decemb
 ```sh
 just get        # download input.txt and puzzle.md into the day's folder
 just read       # or read the puzzle in the terminal
-# paste the example into src/bin/dayNN/example.txt, set the expected answer in the test
+# paste the example into src/dayNN/example.txt, set the expected answer in the test
 just watch      # re-runs the day's tests on every save
 just run        # both parts on the real input, with timings
 just submit 1   # submit part 1; puzzle.md is refreshed with part 2
@@ -58,24 +58,23 @@ Run `just` on its own to list everything. The others worth knowing:
 | `just new 13` | Create another day from `template/` (or fill in files an existing day is missing) |
 
 The underlying commands work too: `cargo run --bin day03`, `cargo test --bin day03`,
-`bun src/bin/day03/main.ts`, `bun test ./src/bin/day03/`.
+`bun src/day03/main.ts`, `bun test ./src/day03/`.
 
 ## Layout
 
 ```
-src/bin/day01/
+src/day01/
   main.rs        the Rust solution and its tests
   main.ts        the TypeScript solution
   main.test.ts   its tests
   example.txt    the example from the puzzle text (read by both languages' tests)
   input.txt      your input (downloaded, not committed)
   puzzle.md      the puzzle text (downloaded, not committed)
-src/             the Rust `aoc` library
-ts/              the TypeScript `aoc` library
+src/tools/      the `aoc` library: the Rust half (`lib.rs`, ...) and the TypeScript half (`index.ts`, ...)
 template/        what `just new` copies
 ```
 
-Cargo finds `src/bin/*/main.rs` by itself, so adding a day never touches `Cargo.toml`.
+Each day's `main.rs` is listed as a `[[bin]]` in `Cargo.toml`. `just new` adds the entry for a new day.
 
 A day is two functions from the input text to anything printable, plus `aoc::main!(part1, part2);`.
 Change the return types freely (`i64`, `String`, ...). The input has its trailing newline trimmed
@@ -109,7 +108,7 @@ The parsers are generic over the number type: `ints::<i64>(line)`, or let the bi
 
 ## The TypeScript `aoc` library
 
-`import { ints, Grid, Pos } from "aoc";` resolves to `ts/index.ts`. It mirrors the Rust library and
+`import { ints, Grid, Pos } from "aoc";` resolves to `src/tools/index.ts`. It mirrors the Rust library and
 adds the array helpers JavaScript lacks.
 
 | Helper | Use |

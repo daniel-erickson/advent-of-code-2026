@@ -11,8 +11,8 @@
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "paths": {
-      "aoc": ["./ts/index.ts"]
+      "aoc": ["./src/tools/index.ts"]
     }
   },
-  "include": ["ts", "src/bin", "template"]
+  "include": ["src", "template"]
 }

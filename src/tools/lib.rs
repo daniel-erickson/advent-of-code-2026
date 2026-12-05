@@ -1,6 +1,6 @@
 //! Shared helpers for Advent of Code solutions.
 //!
-//! Each day lives in `src/bin/dayNN/main.rs` and starts with
+//! Each day lives in `src/dayNN/main.rs` and starts with
 //! `use aoc::prelude::*;`, which brings in everything below plus the usual
 //! collections and `Itertools`.
 

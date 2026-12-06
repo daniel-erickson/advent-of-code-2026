@@ -100,6 +100,20 @@ export class Grid<T> {
     return result;
   }
 
+  /** A new grid turned 90° clockwise (as seen on screen): the left column becomes the top row. */
+  rotateRight(): Grid<T> {
+    const cells: T[] = [];
+    for (let x = 0; x < this.width; x++) {
+      for (let y = this.height - 1; y >= 0; y--) cells.push(this.cells[y * this.width + x]!);
+    }
+    return new Grid(this.height, this.width, cells);
+  }
+
+  /** A new grid flipped left to right. */
+  mirror(): Grid<T> {
+    return new Grid(this.width, this.height, this.rows().flatMap((row) => row.reverse()));
+  }
+
   /** An independent copy. */
   clone(): Grid<T> {
     return new Grid(this.width, this.height, [...this.cells]);

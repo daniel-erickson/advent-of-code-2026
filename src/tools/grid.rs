@@ -107,6 +107,29 @@ impl<T> Grid<T> {
     pub fn rows(&self) -> impl Iterator<Item = &[T]> {
         self.cells.chunks(self.width.max(1) as usize)
     }
+
+    /// A new grid turned 90° clockwise (as seen on screen): the left column becomes the top row.
+    pub fn rotate_right(&self) -> Grid<T>
+    where
+        T: Clone,
+    {
+        let mut cells = Vec::with_capacity(self.cells.len());
+        for x in 0..self.width {
+            for y in (0..self.height).rev() {
+                cells.push(self[Pos::new(x, y)].clone());
+            }
+        }
+        Grid { width: self.height, height: self.width, cells }
+    }
+
+    /// A new grid flipped left to right.
+    pub fn mirror(&self) -> Grid<T>
+    where
+        T: Clone,
+    {
+        let cells = self.rows().flat_map(|row| row.iter().rev().cloned()).collect();
+        Grid { width: self.width, height: self.height, cells }
+    }
 }
 
 impl<T> Index<Pos> for Grid<T> {
@@ -171,6 +194,16 @@ mod tests {
         let grid = Grid::parse_with("12\n34", |byte| (byte - b'0') as u32);
         assert_eq!(grid.iter().map(|(_, value)| value).sum::<u32>(), 10);
         assert_eq!(grid.positions().last(), Some(Pos::new(1, 1)));
+    }
+
+    #[test]
+    fn rotate_right_and_mirror() {
+        let grid = Grid::parse("abc\ndef");
+        let turned = grid.rotate_right();
+        assert_eq!((turned.width, turned.height), (2, 3));
+        assert_eq!(turned.to_string(), "da\neb\nfc\n");
+        assert_eq!(grid.mirror().to_string(), "cba\nfed\n");
+        assert!(grid.rotate_right().rotate_right().rotate_right().rotate_right() == grid);
     }
 
     #[test]

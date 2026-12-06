@@ -114,6 +114,16 @@ describe("Grid", () => {
     expect(blank.rows()).toEqual([[false, false, false, false], [false, false, false, false]]);
     expect(() => Grid.parse("ab\nc")).toThrow("line 2");
   });
+
+  test("rotateRight and mirror", () => {
+    const grid = Grid.parse("abc\ndef");
+    const turned = grid.rotateRight();
+    expect([turned.width, turned.height]).toEqual([2, 3]);
+    expect(String(turned)).toBe("da\neb\nfc");
+    expect(String(grid.mirror())).toBe("cba\nfed");
+    expect(String(grid.rotateRight().rotateRight().rotateRight().rotateRight())).toBe("abc\ndef");
+    expect(String(grid)).toBe("abc\ndef");
+  });
 });
 
 describe("search", () => {
